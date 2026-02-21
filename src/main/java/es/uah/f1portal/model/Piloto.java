@@ -28,7 +28,7 @@ public class Piloto {
     @Column(nullable = false, unique = true)
     private Integer dorsal; // Único
 
-    private String foto; // URL o nombre de archivo
+    private String imagen; // URL o nombre de archivo
 
     private String pais;
 

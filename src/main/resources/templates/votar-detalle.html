@@ -26,11 +26,16 @@
     <input type="hidden" name="votacionId" th:value="${votacion.id}" />
 
     <h3>1. Elige tu piloto:</h3>
-    <div th:each="p : ${votacion.pilotos}">
-        <label class="pilot-option">
-            <input type="radio" name="pilotoId" th:value="${p.id}" required />
-            <span th:text="${p.nombre} + ' ' + ${p.apellidos} + ' (' + ${p.equipo.nombre} + ')'">Nombre</span>
+    <div th:each="piloto : ${votacion.pilotos}" style="display: flex; align-items: center; margin-bottom: 15px;">
+
+        <img th:src="${piloto.imagen}" alt="Piloto" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; margin-right: 15px;">
+
+        <label style="cursor: pointer; display: flex; align-items: center; margin: 0;">
+            <input type="radio" name="pilotoId" th:value="${piloto.id}" required style="margin-right: 10px;">
+            <strong th:text="${piloto.nombre} + ' ' + ${piloto.apellidos}"></strong>
+            <span style="margin-left: 5px; color: #555;" th:text="'(' + ${piloto.equipo.nombre} + ')'"></span>
         </label>
+
     </div>
 
     <h3>2. Valida tu voto:</h3>

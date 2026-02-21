@@ -70,26 +70,55 @@ public class DataInitializer {
                 // 3. PILOTOS
                 // ==========================================
 
-                Piloto ver = createPiloto("Max", "Verstappen", "VER", 1, "Paises Bajos", redbull);
-                Piloto per = createPiloto("Sergio", "Perez", "PER", 11, "Mexico", redbull);
-                Piloto rus = createPiloto("George", "Russell", "RUS", 63, "Reino Unido", mercedes);
-                Piloto ant = createPiloto("Kimi", "Antonelli", "ANT", 12, "Italia", mercedes);
-                Piloto lec = createPiloto("Charles", "Leclerc", "LEC", 16, "Monaco", ferrari);
-                Piloto ham = createPiloto("Lewis", "Hamilton", "HAM", 44, "Reino Unido", ferrari);
-                Piloto nor = createPiloto("Lando", "Norris", "NOR", 4, "Reino Unido", mclaren);
-                Piloto pia = createPiloto("Oscar", "Piastri", "PIA", 81, "Australia", mclaren);
-                Piloto alo = createPiloto("Fernando", "Alonso", "ALO", 14, "España", aston);
-                Piloto str = createPiloto("Lance", "Stroll", "STR", 18, "Canada", aston);
-                createPiloto("Pierre", "Gasly", "GAS", 10, "Francia", alpine);
-                createPiloto("Jack", "Doohan", "DOO", 61, "Australia", alpine);
-                createPiloto("Alex", "Albon", "ALB", 23, "Tailandia", williams);
-                Piloto sai = createPiloto("Carlos", "Sainz", "SAI", 55, "España", williams);
-                createPiloto("Yuki", "Tsunoda", "TSU", 22, "Japon", rb);
-                createPiloto("Liam", "Lawson", "LAW", 30, "Nueva Zelanda", rb);
-                createPiloto("Nico", "Hulkenberg", "HUL", 27, "Alemania", sauber);
-                createPiloto("Gabriel", "Bortoleto", "BOR", 5, "Brasil", sauber);
-                createPiloto("Esteban", "Ocon", "OCO", 31, "Francia", haas);
-                createPiloto("Oliver", "Bearman", "BEA", 87, "Reino Unido", haas);
+                Piloto ver = createPiloto("Max", "Verstappen", "VER", 1, "Paises Bajos", redbull,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/M/MAXVER01_Max_Verstappen/maxver01.png");
+                Piloto per = createPiloto("Sergio", "Perez", "PER", 11, "Mexico", redbull,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/S/SERPER01_Sergio_Perez/serper01.png");
+
+                Piloto rus = createPiloto("George", "Russell", "RUS", 63, "Reino Unido", mercedes,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png");
+                Piloto ant = createPiloto("Kimi", "Antonelli", "ANT", 12, "Italia", mercedes,
+                        "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Kimi_Antonelli_2024.jpg/400px-Kimi_Antonelli_2024.jpg");
+
+                Piloto lec = createPiloto("Charles", "Leclerc", "LEC", 16, "Monaco", ferrari,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/C/CHALEC01_Charles_Leclerc/chalec01.png");
+                Piloto ham = createPiloto("Lewis", "Hamilton", "HAM", 44, "Reino Unido", ferrari,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LEWHAM01_Lewis_Hamilton/lewham01.png");
+
+                Piloto nor = createPiloto("Lando", "Norris", "NOR", 4, "Reino Unido", mclaren,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png");
+                Piloto pia = createPiloto("Oscar", "Piastri", "PIA", 81, "Australia", mclaren,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/O/OSCPIA01_Oscar_Piastri/oscpia01.png");
+
+                Piloto alo = createPiloto("Fernando", "Alonso", "ALO", 14, "España", aston,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/F/FERALO01_Fernando_Alonso/feralo01.png");
+                Piloto str = createPiloto("Lance", "Stroll", "STR", 18, "Canada", aston,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANSTR01_Lance_Stroll/lanstr01.png");
+
+                createPiloto("Pierre", "Gasly", "GAS", 10, "Francia", alpine,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/P/PIEGAS01_Pierre_Gasly/piegas01.png");
+                createPiloto("Jack", "Doohan", "DOO", 61, "Australia", alpine,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/J/JACDOO01_Jack_Doohan/jacdoo01.png");
+
+                createPiloto("Alex", "Albon", "ALB", 23, "Tailandia", williams,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/A/ALEALB01_Alexander_Albon/alealb01.png");
+                Piloto sai = createPiloto("Carlos", "Sainz", "SAI", 55, "España", williams,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/C/CARSAI01_Carlos_Sainz/carsai01.png");
+
+                createPiloto("Yuki", "Tsunoda", "TSU", 22, "Japon", rb,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/Y/YUKTSU01_Yuki_Tsunoda/yuktsu01.png");
+                createPiloto("Liam", "Lawson", "LAW", 30, "Nueva Zelanda", rb,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LIALAW01_Liam_Lawson/lialaw01.png");
+
+                createPiloto("Nico", "Hulkenberg", "HUL", 27, "Alemania", sauber,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/N/NICHUL01_Nico_Hulkenberg/nichul01.png");
+                createPiloto("Gabriel", "Bortoleto", "BOR", 5, "Brasil", sauber,
+                        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Gabriel_Bortoleto_Red_Bull_Ring_2022.jpg/400px-Gabriel_Bortoleto_Red_Bull_Ring_2022.jpg");
+
+                createPiloto("Esteban", "Ocon", "OCO", 31, "Francia", haas,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/E/ESTOCO01_Esteban_Ocon/estoco01.png");
+                createPiloto("Oliver", "Bearman", "BEA", 87, "Reino Unido", haas,
+                        "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/O/OLIBEA01_Oliver_Bearman/olibea01.png");
 
                 // ==========================================
                 // 4. COCHES
@@ -224,7 +253,7 @@ public class DataInitializer {
         usuarioRepository.save(u);
     }
 
-    private Piloto createPiloto(String nombre, String apellidos, String siglas, Integer dorsal, String pais, Equipo equipo) {
+    private Piloto createPiloto(String nombre, String apellidos, String siglas, Integer dorsal, String pais, Equipo equipo, String imagen) {
         Piloto p = new Piloto();
         p.setNombre(nombre);
         p.setApellidos(apellidos);
@@ -232,6 +261,7 @@ public class DataInitializer {
         p.setDorsal(dorsal);
         p.setPais(pais);
         p.setEquipo(equipo);
+        p.setImagen(imagen);
         return pilotoRepository.save(p);
     }
 

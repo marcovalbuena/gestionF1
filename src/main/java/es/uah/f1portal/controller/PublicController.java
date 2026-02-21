@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
@@ -101,21 +102,18 @@ public class PublicController {
                              @RequestParam Long pilotoId,
                              @RequestParam String nombre,
                              @RequestParam String email,
-                             Model model) {
+                             RedirectAttributes redirectAttributes) {
 
         Votacion votacion = votacionRepository.findById(votacionId).orElse(null);
         Piloto piloto = pilotoRepository.findById(pilotoId).orElse(null);
 
         if (votacion == null || piloto == null) return "redirect:/votaciones";
 
-        // VALIDACIÓN: 1 Voto por Email
         if (votoRepository.existsByEmailAficionadoAndVotacion(email, votacion)) {
-            model.addAttribute("votacion", votacion);
-            model.addAttribute("error", "Error: El email " + email + " ya ha participado en esta votación.");
-            return "votar-detalle";
+            redirectAttributes.addFlashAttribute("error", "El usuario ya votó o el correo ya está registrado en esta votación.");
+            return "redirect:/votaciones";
         }
 
-        // Guardar voto
         Voto voto = new Voto();
         voto.setVotacion(votacion);
         voto.setPiloto(piloto);
@@ -123,6 +121,7 @@ public class PublicController {
         voto.setEmailAficionado(email);
         votoRepository.save(voto);
 
-        return "redirect:/votaciones?exito=true";
+        redirectAttributes.addFlashAttribute("exito", "¡El voto fue exitoso!");
+        return "redirect:/votaciones";
     }
 }
