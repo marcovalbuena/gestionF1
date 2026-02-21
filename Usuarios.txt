@@ -1,0 +1,19 @@
+ // 2. USUARIOS
+                // Admin
+
+                "admin", "admin@f1.com", "admin123"
+
+                // Jefes de Equipo
+                "redbull", "boss@rb.com", "1234"
+                "mercedes", "boss@merc.com", "1234"
+                "ferrari", "boss@ferrari.com", "1234"
+                "mclaren", "boss@mclaren.com", "1234"
+                "aston", "boss@aston.com", "1234"
+                "alpine", "boss@alpine.com", "1234"
+                "williams", "boss@williams.com", "1234"
+                "vcarb", "boss@vcarb.com", "1234"
+                "sauber", "boss@sauber.com", "1234"
+                "haas", "boss@haas.com", "1234"
+
+		// Usuario
+		"fan", "fan@gmail.com", "1234"

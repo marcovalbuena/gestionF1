@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="menu">
+    <h3 style="margin-top:0;">Admin F1</h3>
+    <a href="/admin/dashboard" th:classappend="${activeLink == 'dashboard'} ? 'active' : ''">Dashboard</a>
+    <a href="/admin/noticias" th:classappend="${activeLink == 'noticias'} ? 'active' : ''">Gestión Noticias</a>
+    <a href="/admin/usuarios" th:classappend="${activeLink == 'usuarios'} ? 'active' : ''">Validar Usuarios</a>
+    <a href="/admin/circuitos" th:classappend="${activeLink == 'circuitos'} ? 'active' : ''">Gestión Circuitos</a>
+    <a href="/admin/votaciones" th:classappend="${activeLink == 'votaciones'} ? 'active' : ''">Gestión Votaciones</a>
+
+    <hr style="border-color: #555;">
+
+    <a href="/" target="_blank">Ver Portal Público ↗</a>
+
+    <form th:action="@{/logout}" method="post" style="margin-top: 20px;">
+        <button type="submit" style="background:none; border:none; color:#bbb; cursor:pointer; padding:0; text-decoration: underline;">Cerrar Sesión</button>
+    </form>
+
+    <style>
+        nav { width: 220px; background: #333; color: white; min-height: 100vh; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; }
+        nav a { display: block; color: #ddd; text-decoration: none; margin-bottom: 8px; padding: 10px; border-radius: 4px; transition: background 0.2s; }
+        nav a:hover { background: #444; color: white; }
+        nav a.active { background: #e10600; color: white; font-weight: bold; }
+    </style>
+</nav>
+
+</body>
+</html>

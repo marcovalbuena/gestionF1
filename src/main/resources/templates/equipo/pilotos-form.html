@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Piloto</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 220px; background: #1a1a1a; color: white; min-height: 100vh; padding: 20px; }
+        main { flex-grow: 1; padding: 30px; max-width: 600px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; }
+        .error { color: red; margin-bottom: 15px; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h3 style="color:white">Mi Equipo</h3>
+    <a href="/equipo/pilotos" style="color:white">Volver</a>
+</nav>
+
+<main>
+    <h2>Contratar Nuevo Piloto</h2>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/equipo/pilotos/guardar}" th:object="${piloto}" method="post">
+        <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" th:field="*{nombre}" required />
+        </div>
+        <div class="form-group">
+            <label>Apellidos</label>
+            <input type="text" th:field="*{apellidos}" required />
+        </div>
+        <div class="form-group">
+            <label>Siglas (3 Letras, Único - Ej: ALO)</label>
+            <input type="text" th:field="*{siglas}" maxlength="3" required style="text-transform:uppercase;" />
+        </div>
+        <div class="form-group">
+            <label>Dorsal (Número Único)</label>
+            <input type="number" th:field="*{dorsal}" required />
+        </div>
+        <div class="form-group">
+            <label>País</label>
+            <input type="text" th:field="*{pais}" />
+        </div>
+        <div class="form-group">
+            <label>Foto (URL)</label>
+            <input type="text" th:field="*{foto}" />
+        </div>
+        <div class="form-group">
+            <label>Twitter</label>
+            <input type="text" th:field="*{twitter}" />
+        </div>
+        <button type="submit">Guardar Piloto</button>
+    </form>
+</main>
+</body>
+</html>

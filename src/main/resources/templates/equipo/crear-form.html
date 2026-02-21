@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Alta de Escudería</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; padding: 40px; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #e10600; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #e10600; color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registrar Escudería</h2>
+    <p>Hola! Como responsable, lo primero es dar de alta tu equipo.</p>
+
+    <form th:action="@{/equipo/guardar}" th:object="${equipo}" method="post">
+        <div class="form-group">
+            <label>Nombre del Equipo</label>
+            <input type="text" th:field="*{nombre}" required placeholder="Ej: Red Bull Racing" />
+        </div>
+
+        <div class="form-group">
+            <label>Logo (URL)</label>
+            <input type="text" th:field="*{logo}" placeholder="http://..." />
+        </div>
+
+        <div class="form-group">
+            <label>Twitter (@usuario)</label>
+            <input type="text" th:field="*{twitter}" placeholder="@redbullracing" />
+        </div>
+
+        <button type="submit">Crear Equipo</button>
+    </form>
+</div>
+
+</body>
+</html>

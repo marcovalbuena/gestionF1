@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nueva Votación</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 200px; background: #333; color: white; min-height: 100vh; padding: 20px; }
+        main { flex-grow: 1; padding: 20px; max-width: 800px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], textarea, input[type="datetime-local"] { width: 100%; padding: 8px; }
+
+        .pilots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; border: 1px solid #ddd; padding: 10px; }
+        .pilot-option { display: flex; align-items: center; gap: 5px; }
+    </style>
+</head>
+<body>
+<nav>
+    <h3 style="color:white">Admin F1</h3>
+    <a href="/admin/votaciones" style="color:white">Volver</a>
+</nav>
+<main>
+    <h2>Crear Votación</h2>
+    <form th:action="@{/admin/votaciones/guardar}" th:object="${votacion}" method="post">
+
+        <div class="form-group">
+            <label>Título</label>
+            <input type="text" th:field="*{titulo}" required placeholder="Ej: Piloto del Día - GP España" />
+        </div>
+
+        <div class="form-group">
+            <label>Descripción</label>
+            <textarea th:field="*{descripcion}" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Fecha y Hora Límite</label>
+            <input type="datetime-local" th:field="*{limite}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Seleccionar Pilotos Candidatos (Mínimo 2)</label>
+            <div class="pilots-grid">
+                <div th:each="p : ${todosLosPilotos}" class="pilot-option">
+                    <input type="checkbox" th:field="*{pilotos}" th:value="${p.id}" />
+                    <span th:text="${p.nombre} + ' ' + ${p.apellidos}">Piloto</span>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" style="background:#28a745; color:white; padding:10px 20px; border:none; cursor:pointer;">Lanzar Votación</button>
+    </form>
+</main>
+</body>
+</html>

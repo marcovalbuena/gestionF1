@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>F1 Portal - Inicio</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f4; }
+
+        /* --- CABECERA REDISEÑADA --- */
+        header {
+            background-color: #e10600;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center; /* Centrado vertical general */
+        }
+
+        header h1 { margin: 0; font-size: 1.5rem; font-style: italic; letter-spacing: 1px; }
+        header a.logo { color: white; text-decoration: none; }
+
+        /* Contenedor del menú central */
+        nav {
+            display: flex;
+            flex-direction: column; /* Elementos uno debajo del otro */
+            align-items: center;    /* Centrado horizontal */
+            gap: 8px;               /* Espacio entre la fila de enlaces y el botón admin */
+        }
+
+        /* Fila de enlaces normales */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+        .nav-links a:hover { text-decoration: underline; }
+
+        /* Botón Panel Admin (Estilo con Relieve) */
+        .btn-admin {
+            background-color: #fff;
+            color: #e10600;
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+
+            /* Efecto Relieve/3D */
+            border: 2px solid #8a0400;       /* Borde oscuro */
+            border-bottom: 4px solid #8a0400; /* Borde inferior más grueso para efecto 3D */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: all 0.1s;
+        }
+
+        /* Efecto al pulsar el botón admin */
+        .btn-admin:active {
+            border-bottom: 2px solid #8a0400; /* Reducimos borde inferior */
+            transform: translateY(2px);       /* Movemos botón abajo */
+            box-shadow: none;
+        }
+
+        .btn-admin:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Botones de Login/Logout a la derecha */
+        .auth-buttons a {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        .auth-buttons a:hover { background: rgba(255,255,255,0.4); }
+
+        /* --- RESTO DEL CONTENIDO --- */
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .news-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .news-card:hover { transform: translateY(-5px); }
+        .news-img { width: 100%; height: 180px; object-fit: cover; background-color: #ddd; }
+        .news-content { padding: 15px; }
+        .news-title { margin-top: 0; font-size: 1.2rem; color: #333; }
+        .news-excerpt { font-size: 0.9rem; color: #666; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .btn-read { display: inline-block; margin-top: 10px; color: #e10600; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1><a href="/" class="logo">F1 Portal</a></h1>
+    </div>
+
+    <nav>
+        <div class="nav-links">
+            <a href="/">Noticias</a>
+            <a href="/votaciones">Votaciones</a>
+            <a href="/calendario">Calendario</a>
+        </div>
+
+        <div th:if="${#authorization.expression('hasRole(''RESPONSABLE'')')}">
+            <a href="/equipo" class="btn-admin">⚙️ACCESO ESCUDERÍA - Gestionar mi equipo
+            </a>
+        </div>
+
+
+        <div th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+            <a href="/admin/dashboard" class="btn-admin">⚙️ Panel de Administración</a>
+        </div>
+    </nav>
+
+    <div class="auth-buttons">
+        <span th:if="${!#authorization.expression('isAuthenticated()')}">
+            <a href="/login">Ingresar</a>
+            <a href="/registro">Registro</a>
+        </span>
+
+        <span th:if="${#authorization.expression('isAuthenticated()')}">
+            <span th:text="${#authentication.name}" style="margin-right: 5px; font-size: 0.9em;">Usuario</span>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" style="background:none; border:none; color:white; cursor:pointer; font-weight:bold; text-decoration:underline;">Salir</button>
+            </form>
+        </span>
+    </div>
+</header>
+
+<div class="container">
+    <h2 style="border-bottom: 2px solid #e10600; padding-bottom: 10px;">Últimas Noticias</h2>
+
+    <div th:if="${noticias.empty}" style="text-align:center; padding: 40px; color: #666;">
+        <p>No hay noticias publicadas todavía.</p>
+    </div>
+
+    <div class="news-grid">
+        <div th:each="noticia : ${noticias}" class="news-card">
+            <img th:if="${noticia.imagen != null && !noticia.imagen.isEmpty()}"
+                 th:src="${noticia.imagen}" class="news-img" alt="Imagen noticia">
+            <div th:if="${noticia.imagen == null || noticia.imagen.isEmpty()}" class="news-img"></div>
+
+            <div class="news-content">
+                <h3 class="news-title" th:text="${noticia.titulo}">Título Noticia</h3>
+                <p class="news-excerpt" th:text="${#strings.abbreviate(noticia.texto, 150)}">Texto...</p>
+                <a th:href="@{'/noticias/' + ${noticia.permalink}}" class="btn-read">Leer más →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

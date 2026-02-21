@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Coche</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 220px; background: #1a1a1a; color: white; min-height: 100vh; padding: 20px; }
+        main { flex-grow: 1; padding: 30px; max-width: 600px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; }
+        .error { color: red; margin-bottom: 15px; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; }
+        fieldset { margin-bottom: 20px; border: 1px solid #ddd; padding: 15px; }
+        legend { font-weight: bold; color: #e10600; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h3 style="color:white">Mi Equipo</h3>
+    <a href="/equipo/coches" style="color:white">Volver</a>
+</nav>
+
+<main>
+    <h2>Construir Nuevo Coche</h2>
+
+    <div th:if="${error}" class="error" th:text="${error}"></div>
+
+    <form th:action="@{/equipo/coches/guardar}" th:object="${coche}" method="post">
+        <div class="form-group">
+            <label>Nombre Modelo</label>
+            <input type="text" th:field="*{nombre}" required placeholder="Ej: Mercedes W15" />
+        </div>
+        <div class="form-group">
+            <label>Código Interno (Único)</label>
+            <input type="text" th:field="*{codigo}" required placeholder="Ej: MERC-2025-01" />
+        </div>
+        <div class="form-group">
+            <label>Consumo Medio (L/100km) [Standard ~34]</label>
+            <input type="number" step="0.1" th:field="*{consumo}" required />
+        </div>
+
+        <fieldset>
+            <legend>Recuperación Energía (ERS - kWh)</legend>
+            <p style="font-size:0.8em; color:#666;">Valores típicos entre 0.01 y 0.06 kWh</p>
+
+            <div class="form-group">
+                <label>Ganancia en Curva Lenta</label>
+                <input type="number" step="0.001" th:field="*{ersCurvaLenta}" required placeholder="0.02" />
+            </div>
+            <div class="form-group">
+                <label>Ganancia en Curva Media</label>
+                <input type="number" step="0.001" th:field="*{ersCurvaMedia}" required placeholder="0.04" />
+            </div>
+            <div class="form-group">
+                <label>Ganancia en Curva Rápida</label>
+                <input type="number" step="0.001" th:field="*{ersCurvaRapida}" required placeholder="0.06" />
+            </div>
+        </fieldset>
+
+        <button type="submit">Guardar Coche</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Calendario F1</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
+        h1 { text-align: center; color: #15151e; margin-bottom: 30px; }
+
+        .circuit-card {
+            background: white;
+            border-left: 5px solid #e10600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .date-box {
+            background-color: #f0f0f0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+        }
+        .date-day { display: block; font-size: 1.8em; font-weight: bold; color: #e10600; }
+        .date-month { display: block; font-size: 0.9em; text-transform: uppercase; color: #333; font-weight: bold;}
+
+        .circuit-info h3 { margin: 0 0 5px 0; color: #15151e; font-size: 1.4em; }
+        .circuit-stats { color: #666; font-size: 0.95em; margin-top: 5px; }
+        .flag { font-size: 1.2em; }
+
+        a.btn-back { display: inline-block; margin-bottom: 20px; color: #e10600; text-decoration: none; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+<a href="/" class="btn-back">← Volver al inicio</a>
+<h1>Calendario Temporada 2026</h1>
+
+<div th:each="c : ${circuitos}" class="circuit-card">
+
+    <div class="date-box">
+        <span class="date-day" th:text="${#temporals.format(c.fecha, 'dd')}">01</span>
+        <span class="date-month" th:text="${#temporals.format(c.fecha, 'MMM')}">MAR</span>
+    </div>
+
+    <div class="circuit-info" style="flex-grow: 1;">
+        <h3 th:text="${c.nombre}">Nombre del Circuito</h3>
+        <div class="circuit-stats">
+            📍 <strong th:text="${c.ciudad} + ', ' + ${c.pais}">Ubicación</strong> <br>
+            📏 <span th:text="${c.longitud} + ' m'">Longitud</span> |
+            🔄 <span th:text="${c.numeroVueltas} + ' vueltas'">Vueltas</span>
+        </div>
+    </div>
+
+    <div style="font-size: 2em;">
+        🏁
+    </div>
+</div>
+
+</body>
+</html>

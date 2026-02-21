@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<nav th:fragment="menu">
+    <div class="team-header" style="text-align: center; margin-bottom: 20px;">
+        <img th:if="${equipo != null && equipo.logo != null && !equipo.logo.isEmpty()}"
+             th:src="${equipo.logo}"
+             class="logo-img">
+
+        <div th:if="${equipo == null || equipo.logo == null || equipo.logo.isEmpty()}"
+             class="logo-placeholder">
+            F1
+        </div>
+
+        <h3 th:text="${equipo != null ? equipo.nombre : 'Mi Escudería'}" class="team-name">Mi Escudería</h3>
+    </div>
+
+    <a href="/equipo" th:classappend="${activeLink == 'dashboard'} ? 'active' : ''">Resumen</a>
+    <a href="/equipo/pilotos" th:classappend="${activeLink == 'pilotos'} ? 'active' : ''">Gestionar Pilotos</a>
+    <a href="/equipo/coches" th:classappend="${activeLink == 'coches'} ? 'active' : ''">Gestionar Coches</a>
+    <a href="/equipo/calculadora" th:classappend="${activeLink == 'calculadora'} ? 'active' : ''">Calculadora ERS</a>
+
+    <div style="flex-grow: 1;"></div> <hr style="border-color: #333; width: 100%; margin: 10px 0;">
+
+    <a href="/" target="_blank" style="color:#888; font-size: 0.9em;">Ir al Portal Público ↗</a>
+
+    <form th:action="@{/logout}" method="post" style="margin-top: 5px;">
+        <button type="submit" class="nav-logout-btn">Cerrar Sesión</button>
+    </form>
+
+    <style>
+        /* 1. Reset Global para evitar saltos y bordes blancos */
+        body { margin: 0 !important; font-family: sans-serif; display: flex; min-height: 100vh; }
+
+        nav {
+            width: 220px;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0; /* Evita que el menú se aplaste */
+            border-right: 1px solid #333;
+        }
+
+        nav a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            padding: 10px 15px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            transition: background 0.2s;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover { background: #333; color: white; }
+        nav a.active { background: #e10600; color: white; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
+
+        /* Estilos del Logo */
+        .logo-img {
+            width: 80px; height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid #e10600;
+        }
+        .logo-placeholder {
+            width: 80px; height: 80px;
+            background: #333;
+            border: 2px solid #555;
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            display:flex; align-items:center; justify-content:center;
+            color:#ccc; font-weight:bold;
+        }
+        .team-name { color:#e10600; margin:0; font-size: 1.1rem; word-wrap: break-word; }
+
+        /* Estilo ESPECÍFICO para el botón de logout (usa !important para ganar a la calculadora) */
+        .nav-logout-btn {
+            background: none !important;
+            border: none !important;
+            color: #777 !important;
+            cursor: pointer;
+            padding: 10px 15px !important;
+            width: 100%;
+            text-align: left;
+            text-decoration: underline;
+            font-size: 0.9rem !important;
+            font-weight: normal !important;
+            border-radius: 0 !important;
+        }
+        .nav-logout-btn:hover { color: white !important; }
+    </style>
+</nav>
+
+</body>
+</html>

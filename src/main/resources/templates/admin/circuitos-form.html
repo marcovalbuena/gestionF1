@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Circuito</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 200px; background: #333; color: white; min-height: 100vh; padding: 20px; }
+        main { flex-grow: 1; padding: 20px; max-width: 800px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; }
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+        fieldset { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; }
+        legend { color: #e10600; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h3 style="color:white">Admin F1</h3>
+    <a href="/admin/circuitos" style="color:white">Volver a lista</a>
+</nav>
+
+<main>
+    <h2>Alta de Circuito</h2>
+
+    <form th:action="@{/admin/circuitos/guardar}" th:object="${circuito}" method="post">
+
+        <div class="row">
+            <div class="col form-group">
+                <label>Nombre del Circuito</label>
+                <input type="text" th:field="*{nombre}" required placeholder="Ej: Autodromo Nazionale Monza" />
+            </div>
+            <div class="col form-group">
+                <label>Ciudad</label>
+                <input type="text" th:field="*{ciudad}" required />
+            </div>
+            <div class="col form-group">
+                <label>País</label>
+                <input type="text" th:field="*{pais}" required />
+            </div>
+            <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha de la Carrera</label>
+                <input type="date" class="form-control" id="fecha" th:field="*{fecha}" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col form-group">
+                <label>Número de Vueltas</label>
+                <input type="number" th:field="*{numeroVueltas}" required />
+            </div>
+            <div class="col form-group">
+                <label>Longitud (metros)</label>
+                <input type="number" th:field="*{longitud}" required placeholder="Ej: 5793" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>URL Imagen Trazado</label>
+            <input type="text" th:field="*{trazado}" />
+        </div>
+
+        <fieldset>
+            <legend>Configuración de Curvas (Para cálculo ERS)</legend>
+            <div class="row">
+                <div class="col form-group">
+                    <label>Curvas Lentas</label>
+                    <input type="number" th:field="*{curvasLentas}" required value="0" />
+                </div>
+                <div class="col form-group">
+                    <label>Curvas Medias</label>
+                    <input type="number" th:field="*{curvasMedias}" required value="0" />
+                </div>
+                <div class="col form-group">
+                    <label>Curvas Rápidas</label>
+                    <input type="number" th:field="*{curvasRapidas}" required value="0" />
+                </div>
+            </div>
+        </fieldset>
+
+        <button type="submit">Guardar Circuito</button>
+    </form>
+</main>
+</body>
+</html>

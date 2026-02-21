@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Votar</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .pilot-option { border: 1px solid #eee; padding: 10px; margin-bottom: 5px; cursor: pointer; display: block; }
+        .pilot-option:hover { background: #f9f9f9; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box; }
+        button { background: #e10600; color: white; width: 100%; padding: 15px; border: none; cursor: pointer; font-size: 1.1em; border-radius: 5px;}
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .error { background: #ffe6e6; color: #cc0000; padding: 15px; margin-bottom: 20px; border: 1px solid #cc0000; border-radius: 5px; font-weight: bold; text-align: center; }
+        .info-box { background: #f0f0f0; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<h1 th:text="${votacion.titulo}">Título</h1>
+<div class="info-box">
+    <p th:text="${votacion.descripcion}">Desc</p>
+    <p><small>Cierre: <span th:text="${#temporals.format(votacion.limite, 'dd-MM-yyyy HH:mm')}"></span></small></p>
+</div>
+
+<div th:if="${error}" class="error" th:text="${error}"></div>
+
+<form th:if="${!deshabilitado}" th:action="@{/votaciones/votar}" method="post">
+    <input type="hidden" name="votacionId" th:value="${votacion.id}" />
+
+    <h3>1. Elige tu piloto:</h3>
+    <div th:each="p : ${votacion.pilotos}">
+        <label class="pilot-option">
+            <input type="radio" name="pilotoId" th:value="${p.id}" required />
+            <span th:text="${p.nombre} + ' ' + ${p.apellidos} + ' (' + ${p.equipo.nombre} + ')'">Nombre</span>
+        </label>
+    </div>
+
+    <h3>2. Valida tu voto:</h3>
+    <input type="text" name="nombre" placeholder="Tu Nombre" required />
+    <input type="email" name="email" placeholder="Tu Email (ej: pepe@gmail.com)" required />
+
+    <button type="submit">Enviar Voto</button>
+</form>
+
+<div th:if="${deshabilitado}" style="text-align: center;">
+    <a href="/votaciones" style="color: #e10600; text-decoration: underline;">← Volver a la lista de votaciones</a>
+</div>
+
+</body>
+</html>

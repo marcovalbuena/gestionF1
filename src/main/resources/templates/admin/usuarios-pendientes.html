@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Validar Usuarios</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 200px; background: #333; color: white; min-height: 100vh; padding: 20px; }
+        nav a { display: block; color: white; text-decoration: none; margin-bottom: 10px; padding: 5px; }
+        main { flex-grow: 1; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .btn { padding: 5px 10px; color: white; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        .btn-approve { background: #28a745; }
+        .btn-delete { background: #dc3545; }
+    </style>
+</head>
+<body>
+
+<nav th:replace="~{admin/fragments :: menu(activeLink='usuarios')}"></nav>
+
+<main>
+    <h1>Solicitudes de Registro</h1>
+    <p>Estos usuarios esperan validación.</p>
+
+    <div th:if="${usuarios.empty}">No hay solicitudes pendientes.</div>
+
+    <table th:if="${!usuarios.empty}">
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Usuario</th>
+            <th>Email</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="usuario : ${usuarios}">
+            <td th:text="${usuario.nombre}">Nombre</td>
+            <td th:text="${usuario.username}">User</td>
+            <td th:text="${usuario.email}">Email</td>
+            <td>
+                <form th:action="@{/admin/usuarios/validar}" method="post" style="display:inline;">
+                    <input type="hidden" name="id" th:value="${usuario.id}" />
+                    <select name="rol" style="padding: 5px;">
+                        <option value="ROLE_RESPONSABLE">Responsable Equipo</option>
+                        <option value="ROLE_ADMIN">Administrador</option>
+                        <option value="ROLE_AFICIONADO">Aficionado</option>
+                    </select>
+                    <button type="submit" class="btn btn-approve">Validar</button>
+                </form>
+
+                <a th:href="@{/admin/usuarios/borrar/{id}(id=${usuario.id})}"
+                   class="btn btn-delete"
+                   onclick="return confirm('¿Rechazar solicitud?');">X</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>

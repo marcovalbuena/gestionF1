@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestión de Noticias</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 200px; background: #333; color: white; min-height: 100vh; padding: 20px; }
+        nav a { display: block; color: white; text-decoration: none; margin-bottom: 10px; padding: 5px; }
+        main { flex-grow: 1; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .btn { padding: 5px 10px; background: #e10600; color: white; text-decoration: none; border-radius: 4px; }
+        .btn-new { background: #007bff; }
+    </style>
+</head>
+<body>
+
+<nav th:replace="~{admin/fragments :: menu(activeLink='noticias')}"></nav>
+
+<main>
+    <h1>Noticias Publicadas</h1>
+
+    <a href="/admin/noticias/nueva" class="btn btn-new">+ Nueva Noticia</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Permalink</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="noticia : ${noticias}">
+            <td th:text="${noticia.id}">1</td>
+            <td th:text="${noticia.titulo}">Título Ejemplo</td>
+            <td th:text="${noticia.permalink}">url-ejemplo</td>
+            <td>
+                <a th:href="@{/admin/noticias/borrar/{id}(id=${noticia.id})}"
+                   class="btn"
+                   onclick="return confirm('¿Seguro que quieres borrar esta noticia?');">Borrar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+</body>
+</html>

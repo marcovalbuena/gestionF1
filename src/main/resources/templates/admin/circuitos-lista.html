@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestión Circuitos</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 200px; background: #333; color: white; min-height: 100vh; padding: 20px; }
+        nav a { display: block; color: white; text-decoration: none; margin-bottom: 10px; padding: 5px; }
+        main { flex-grow: 1; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .btn { padding: 5px 10px; background: #e10600; color: white; text-decoration: none; border-radius: 4px; }
+        .btn-new { background: #007bff; display: inline-block; margin-bottom: 15px;}
+    </style>
+</head>
+<body>
+
+<nav th:replace="~{admin/fragments :: menu(activeLink='circuitos')}"></nav>
+
+<main>
+    <h1>Circuitos del Mundial</h1>
+
+    <a href="/admin/circuitos/nuevo" class="btn btn-new">+ Nuevo Circuito</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Ciudad/País</th>
+            <th>Vueltas</th>
+            <th>Longitud</th>
+            <th>Datos Curvas (L/M/R)</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${circuitos}">
+            <td th:text="${c.nombre}">Monza</td>
+            <td th:text="${c.ciudad} + ', ' + ${c.pais}">Monza, Italia</td>
+            <td th:text="${c.numeroVueltas}">53</td>
+            <td th:text="${c.longitud} + ' m'">5793 m</td>
+            <td>
+                <span th:text="${c.curvasLentas}">0</span> /
+                <span th:text="${c.curvasMedias}">0</span> /
+                <span th:text="${c.curvasRapidas}">0</span>
+            </td>
+            <td>
+                <a th:href="@{/admin/circuitos/borrar/{id}(id=${c.id})}"
+                   class="btn" onclick="return confirm('¿Borrar circuito?');">Borrar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

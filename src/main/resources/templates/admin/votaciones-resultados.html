@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Resultados</title>
+    <style>body { font-family: sans-serif; padding: 20px; }</style>
+</head>
+<body>
+<h1>Resultados: <span th:text="${votacion.titulo}"></span></h1>
+<a href="/admin/votaciones">Volver</a>
+<hr>
+<ul>
+    <li th:each="entry : ${resultados}">
+        <strong th:text="${entry.key}">Piloto</strong>:
+        <span th:text="${entry.value}">0</span> votos
+    </li>
+</ul>
+</body>
+</html>

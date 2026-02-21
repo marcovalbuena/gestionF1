@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Votaciones F1</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .card { border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 8px; }
+        .btn { background: #e10600; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<h1>Votaciones Activas</h1>
+<a href="/">← Volver al inicio</a>
+
+<p th:if="${param.exito}" style="color:green; font-weight:bold; margin-top:20px;">
+    ¡Tu voto ha sido registrado correctamente!
+</p>
+
+<div th:each="v : ${votaciones}" class="card">
+    <h2 th:text="${v.titulo}">Título</h2>
+    <p th:text="${v.descripcion}">Descripción</p>
+    <p><strong>Cierre:</strong> <span th:text="${#temporals.format(v.limite, 'dd-MM-yyyy HH:mm')}"></span></p>
+
+    <a th:href="@{'/votaciones/' + ${v.permalink}}" class="btn">Participar</a>
+</div>
+</body>
+</html>

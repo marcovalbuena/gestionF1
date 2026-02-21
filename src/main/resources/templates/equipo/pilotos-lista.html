@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestión Pilotos</title>
+    <style>
+        body { font-family: sans-serif; display: flex; }
+        nav { width: 220px; background: #1a1a1a; color: white; min-height: 100vh; padding: 20px; }
+        nav a { display: block; color: #ccc; text-decoration: none; padding: 10px; margin-bottom: 5px; }
+        nav a:hover { background: #333; }
+        main { flex-grow: 1; padding: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .btn { padding: 5px 10px; background: #e10600; color: white; text-decoration: none; border-radius: 4px; }
+        .btn-new { background: #28a745; margin-bottom: 20px; display:inline-block; }
+    </style>
+</head>
+<body>
+
+<nav th:replace="~{equipo/fragments :: menu(activeLink='pilotos')}"></nav>
+
+<main>
+    <h1>Plantilla de Pilotos</h1>
+    <a href="/equipo/pilotos/nuevo" class="btn btn-new">+ Nuevo Piloto</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Dorsal</th>
+            <th>Siglas</th>
+            <th>Nombre</th>
+            <th>País</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pilotos}">
+            <td th:text="${p.dorsal}">#44</td>
+            <td th:text="${p.siglas}">HAM</td>
+            <td th:text="${p.nombre} + ' ' + ${p.apellidos}">Lewis Hamilton</td>
+            <td th:text="${p.pais}">UK</td>
+            <td>
+                <a th:href="@{/equipo/pilotos/borrar/{id}(id=${p.id})}"
+                   class="btn" onclick="return confirm('¿Despedir piloto?');">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

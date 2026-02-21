@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${noticia.titulo}">Noticia</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f4; }
+        header { background-color: #333; color: white; padding: 15px 20px; }
+        header a { color: white; text-decoration: none; }
+        .container { max-width: 800px; margin: 30px auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #e10600; font-size: 2.5rem; margin-bottom: 10px; }
+        .main-img { width: 100%; max-height: 400px; object-fit: cover; margin-bottom: 20px; border-radius: 8px; }
+        .content { line-height: 1.8; color: #333; font-size: 1.1rem; white-space: pre-wrap; } /* pre-wrap mantiene saltos de línea */
+        .back-link { display: inline-block; margin-top: 30px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/">← Volver al Portal F1</a>
+</header>
+
+<div class="container">
+    <h1 th:text="${noticia.titulo}">Título Grande</h1>
+
+    <img th:if="${noticia.imagen != null && !noticia.imagen.isEmpty()}"
+         th:src="${noticia.imagen}" class="main-img" alt="Imagen Principal">
+
+    <div class="content" th:text="${noticia.texto}">
+        Cuerpo de la noticia...
+    </div>
+
+    <a href="/" class="back-link">Volver a noticias</a>
+</div>
+
+</body>
+</html>

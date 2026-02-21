@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Gestión de Equipo</title>
+    <style>
+        body { font-family: sans-serif; display: flex; margin: 0; }
+        /* Barra lateral oscura */
+        nav { width: 220px; background: #1a1a1a; color: white; min-height: 100vh; padding: 20px; }
+        .team-header { text-align: center; margin-bottom: 30px; }
+        .team-logo { width: 80px; height: 80px; background: #fff; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+
+        nav a { display: block; color: #ccc; text-decoration: none; padding: 10px; border-radius: 4px; margin-bottom: 5px; }
+        nav a:hover { background: #333; color: white; }
+        nav a.active { background: #e10600; color: white; }
+
+        /* Contenido principal */
+        main { flex-grow: 1; padding: 30px; background: #f4f4f4; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat-box { background: #fff; padding: 20px; border-radius: 8px; text-align: center; border-left: 5px solid #e10600; }
+        .stat-number { font-size: 2rem; font-weight: bold; color: #333; }
+        .stat-label { color: #666; }
+    </style>
+</head>
+<body>
+
+<nav th:replace="~{equipo/fragments :: menu(activeLink='dashboard')}"></nav>
+
+<main>
+    <h1>Panel de Control</h1>
+
+    <div class="stats-grid">
+        <div class="stat-box">
+            <div class="stat-number" th:text="${equipo.pilotos.size()}">0</div>
+            <div class="stat-label">Pilotos</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" th:text="${equipo.coches.size()}">0</div>
+            <div class="stat-label">Coches</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number" th:text="${equipo.responsables.size()}">1</div>
+            <div class="stat-label">Miembros Staff</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Bienvenido al centro de mando</h3>
+        <p>Desde aquí podrás gestionar todos los aspectos técnicos y deportivos de tu escudería.</p>
+        <p>Utiliza el menú de la izquierda para dar de alta pilotos y configurar los monoplazas.</p>
+    </div>
+</main>
+
+</body>
+</html>
